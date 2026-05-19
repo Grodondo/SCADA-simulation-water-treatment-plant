@@ -1,0 +1,126 @@
+/* index.css — Global styles for the SCADA HMI industrial dark theme */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --bg-deep:    #070d1a;
+  --bg-panel:   #0f1624;
+  --bg-surface: #141e2e;
+  --bg-card:    #192338;
+  --border:     #1e2d42;
+  --border-l:   #2a3f5e;
+
+  --cyan:    #22d3ee;
+  --green:   #10b981;
+  --amber:   #f59e0b;
+  --red:     #ef4444;
+  --blue:    #3b82f6;
+  --slate:   #94a3b8;
+
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 6px; height: 6px; }
+::-webkit-scrollbar-track    { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb    { background: var(--border-l); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--slate); }
+
+/* ── Utility classes ───────────────────────────────────────────────────── */
+.font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+/* Panel card */
+.scada-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Value display */
+.tag-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status chip */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.status-running  { background: #052e16; color: #34d399; border: 1px solid #065f46; }
+.status-stopped  { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+.status-fault    { background: #450a0a; color: #fca5a5; border: 1px solid #7f1d1d; }
+.status-degraded { background: #451a03; color: #fcd34d; border: 1px solid #78350f; }
+.status-shutdown { background: #1e293b; color: #64748b; border: 1px solid #334155; }
+
+/* Alarm priority chips */
+.alarm-high    { color: #fca5a5; background: rgba(239,68,68,0.12); }
+.alarm-medium  { color: #fcd34d; background: rgba(245,158,11,0.12); }
+.alarm-low     { color: #93c5fd; background: rgba(59,130,246,0.12); }
+
+/* Animated flow line used in SVG P&ID */
+.pipe-flow {
+  stroke-dasharray: 8 4;
+  animation: flowAnim 1.2s linear infinite;
+}
+.pipe-flow-slow {
+  stroke-dasharray: 8 4;
+  animation: flowAnim 2.5s linear infinite;
+}
+
+@keyframes flowAnim {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0;  }
+}
+
+/* Alarm flash */
+@keyframes alarmFlash {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.alarm-flash { animation: alarmFlash 1s ease-in-out infinite; }
+
+/* Smooth value transition */
+.value-transition { transition: color 0.3s ease; }
+
+/* Sidebar nav active */
+.nav-active {
+  background: rgba(34, 211, 238, 0.08);
+  color: #22d3ee;
+  border-left: 3px solid #22d3ee;
+}
+.nav-inactive {
+  color: #94a3b8;
+  border-left: 3px solid transparent;
+}
+.nav-inactive:hover {
+  background: rgba(255,255,255,0.04);
+  color: #e2e8f0;
+}
