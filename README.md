@@ -3,6 +3,8 @@
 > A fully functional, production-grade **SCADA** (Supervisory Control and Data Acquisition) system simulating a municipal water treatment plant.  Built for learning and demonstrating every major SCADA concept in a real, running environment.
 
 ---
+<img width="1907" height="900" alt="Captura de pantalla 2026-05-20 091246" src="https://github.com/user-attachments/assets/7a8aa5a2-9376-4a65-aff4-509063a46523" />
+---
 
 ## Table of Contents
 
